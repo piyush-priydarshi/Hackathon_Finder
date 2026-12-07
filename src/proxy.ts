@@ -22,11 +22,15 @@ const PROTECTED_PREFIXES = [
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  // Keep verification landing and auth callback routes publicly accessible
+  // Keep verification landing, auth callback routes, and app icons publicly accessible
   if (
     pathname === "/verified" ||
     pathname.startsWith("/auth/callback") ||
-    pathname.startsWith("/auth/confirm")
+    pathname.startsWith("/auth/confirm") ||
+    pathname === "/favicon.ico" ||
+    pathname === "/icon.svg" ||
+    pathname === "/icon.png" ||
+    pathname === "/apple-icon.png"
   ) {
     return NextResponse.next({ request });
   }
@@ -86,6 +90,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|webm)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|icon.png|apple-icon.png|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|mp4|webm)$).*)",
   ],
 };
